@@ -227,7 +227,6 @@ __marimo__/
 # Medical imaging datasets
 CovidCTAnalysis/data/raw/
 data/raw/
-CovidCTAnalysis/
 data/processed/
 CovidCTAnalysis/data/annotations/
 data/annotations/
