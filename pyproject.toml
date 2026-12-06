@@ -1,0 +1,22 @@
+
+[tool.black]
+line-length = 88
+target-version = ["py314"]
+required-version = "26.10.1"
+preview = false
+include = '\.pyi?$'
+
+force-exclude = '''
+(
+    /(
+        \.venv
+        | \.vs
+        | \.git
+        | __pycache__
+        | data
+        | results
+        | build
+        | dist
+    )/
+)
+'''

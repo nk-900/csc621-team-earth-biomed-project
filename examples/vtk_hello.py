@@ -18,6 +18,7 @@
 # First access the VTK module (and any other needed modules) by importing them.
 # noinspection PyUnresolvedReferences
 import vtkmodules.vtkInteractionStyle
+
 # noinspection PyUnresolvedReferences
 import vtkmodules.vtkRenderingOpenGL2
 from vtkmodules.vtkCommonColor import vtkNamedColors
@@ -26,7 +27,7 @@ from vtkmodules.vtkRenderingCore import (
     vtkActor,
     vtkPolyDataMapper,
     vtkRenderWindow,
-    vtkRenderer
+    vtkRenderer,
 )
 
 
@@ -67,7 +68,7 @@ def main(argv):
     #
     coneActor = vtkActor()
     coneActor.SetMapper(coneMapper)
-    coneActor.GetProperty().SetColor(colors.GetColor3d('MistyRose'))
+    coneActor.GetProperty().SetColor(colors.GetColor3d("MistyRose"))
 
     #
     # Create the Renderer and assign actors to it. A renderer is like a
@@ -77,7 +78,7 @@ def main(argv):
     #
     ren1 = vtkRenderer()
     ren1.AddActor(coneActor)
-    ren1.SetBackground(colors.GetColor3d('MidnightBlue'))
+    ren1.SetBackground(colors.GetColor3d("MidnightBlue"))
 
     # Finally we create the render window which will show up on the screen.
     # We put our renderer into the render window using AddRenderer. We also
@@ -86,7 +87,7 @@ def main(argv):
     renWin = vtkRenderWindow()
     renWin.AddRenderer(ren1)
     renWin.SetSize(300, 300)
-    renWin.SetWindowName('Tutorial_Step1')
+    renWin.SetWindowName("Tutorial_Step1")
 
     #
     # Now we loop over 360 degrees and render the cone each time.
@@ -98,7 +99,7 @@ def main(argv):
         ren1.GetActiveCamera().Azimuth(1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import sys
 
     main(sys.argv)

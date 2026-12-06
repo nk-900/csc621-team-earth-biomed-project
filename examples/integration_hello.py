@@ -10,7 +10,7 @@ def create_image():
         size=[128, 128, 128],
         sigma=[20, 20, 20],
         mean=[64, 64, 64],
-        scale=255
+        scale=255,
     )
 
 

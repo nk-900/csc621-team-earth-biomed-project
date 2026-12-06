@@ -7,11 +7,7 @@ import SimpleITK as sitk
 
 
 def segment_lungs(
-    image,
-    lower_threshold=-1000,
-    upper_threshold=-300,
-    iterations=5,
-    conductance=3.0
+    image, lower_threshold=-1000, upper_threshold=-300, iterations=5, conductance=3.0
 ):
     """
     Initial 3D lung-air segmentation.
@@ -27,7 +23,7 @@ def segment_lungs(
         image,
         timeStep=0.01,
         conductanceParameter=conductance,
-        numberOfIterations=iterations
+        numberOfIterations=iterations,
     )
 
     # 2. Threshold-based segmentation
@@ -36,7 +32,7 @@ def segment_lungs(
         lowerThreshold=lower_threshold,
         upperThreshold=upper_threshold,
         insideValue=1,
-        outsideValue=0
+        outsideValue=0,
     )
 
     return mask
