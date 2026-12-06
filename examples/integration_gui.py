@@ -18,7 +18,11 @@ def segment_image(widget):
 
     segmented_image = sitk.BinaryThreshold(
         original_image,
-        lowerThreshold=100,
+        # These thresholds are key, voxel with intensity values between
+        # lowerThreshold and upperThreshold will be considered as part of the 
+        # lung region, denoting a 1, while those outside this range will be 
+        # considered as non-lung regions, denoting a 0.
+        lowerThreshold=100,  
         upperThreshold=255,
         insideValue=255,
         outsideValue=0
