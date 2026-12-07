@@ -2,6 +2,7 @@ import SimpleITK as sitk
 import vtk
 from vtk.util.numpy_support import numpy_to_vtk
 
+
 def sitk_to_vtk(image):
     if image.GetDimension() != 3:
         raise ValueError("Expected 3D image")
@@ -11,10 +12,7 @@ def sitk_to_vtk(image):
 
     array = sitk.GetArrayFromImage(image)
 
-    scalars = numpy_to_vtk(
-        array.ravel(order="C"),
-        deep=True
-    )
+    scalars = numpy_to_vtk(array.ravel(order="C"), deep=True)
 
     vtk_image = vtk.vtkImageData()
 
